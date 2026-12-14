@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>🌐 Agente Navegador de IA — Inforpop</title>
+<script src="{{ url_for('static', filename='js/chart.umd.min.js') }}"></script>
+<style>
+  :root{--azul:#0b3d91;--azul2:#1565c0;--roxo:#5b2a86;--roxo2:#7e57c2;--fundo:#f3f6fb;--txt:#1d2433;--cinza:#5f6b7a;--borda:#dde3ec}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:"Segoe UI",Roboto,Arial,sans-serif;background:var(--fundo);color:var(--txt)}
+  header{background:linear-gradient(120deg,#0b3d91,#123b6d 55%,#5b2a86);color:#fff;padding:18px 28px}
+  .topo{display:flex;flex-wrap:wrap;gap:22px;align-items:center;justify-content:space-between;max-width:1280px;margin:auto}
+  header h1{margin:0 0 6px;font-size:1.7rem}
+  header p.sub{margin:0 0 12px;opacity:.85}
+  .contatos{font-size:.93rem;line-height:1.75}
+  .contatos a{color:#ffd54f;text-decoration:none}.contatos a:hover{text-decoration:underline}
+  .diploma{max-width:480px;width:100%;border-radius:10px;box-shadow:0 6px 18px rgba(0,0,0,.35)}
+  main{max-width:1280px;margin:22px auto;padding:0 20px}
+  .abas{display:flex;gap:8px;border-bottom:2px solid var(--borda)}
+  .aba{padding:12px 22px;border:none;background:#e6ebf3;cursor:pointer;font-size:1rem;border-radius:10px 10px 0 0;color:var(--cinza);font-weight:600}
+  .aba.ativa.c{background:var(--azul);color:#fff}.aba.ativa.q{background:var(--roxo);color:#fff}
+  .painel{display:none;background:#fff;border:1px solid var(--borda);border-top:none;border-radius:0 0 12px 12px;padding:22px}
+  .painel.ativo{display:block}
+  .intro{color:var(--cinza);margin-top:0}
+  form .linha{display:grid;grid-template-columns:2fr 2fr 110px 160px 150px;gap:10px;align-items:end}
+  label{font-size:.82rem;color:var(--cinza);display:block;margin-bottom:4px}
+  input[type=text],input[type=number]{width:100%;padding:10px;border:1px solid var(--borda);border-radius:8px;font-size:.95rem}
+  .btn{padding:11px 16px;border:none;border-radius:8px;color:#fff;font-weight:600;cursor:pointer;font-size:.95rem}
+  .btn.c{background:var(--azul2)}.btn.q{background:var(--roxo2)}.btn:disabled{opacity:.6;cursor:wait}
+  .chk{display:flex;gap:6px;align-items:center;font-size:.88rem;color:var(--cinza);padding-bottom:10px}
+  .exemplos{margin:10px 0 0;font-size:.85rem;color:var(--cinza)}
+  .exemplos button{background:none;border:1px dashed var(--borda);border-radius:14px;padding:3px 10px;margin:3px;cursor:pointer;color:var(--txt)}
+  .kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:20px 0}
+  .kpi{background:var(--fundo);border-radius:10px;padding:12px 14px}
+  .kpi b{display:block;font-size:1.5rem}.kpi span{font-size:.8rem;color:var(--cinza)}
+  .grade{display:grid;grid-template-columns:1.15fr 1fr;gap:18px}
+  .card{border:1px solid var(--borda);border-radius:10px;padding:14px 16px;margin-bottom:16px}
+  .card h3{margin:0 0 10px;font-size:1.02rem}
+  .resposta{white-space:pre-wrap;line-height:1.55;background:#fffbea;border-left:4px solid #f9a825;padding:12px;border-radius:6px}
+  .passo{border-left:3px solid var(--azul2);padding:6px 10px;margin:8px 0;background:#f8fafd;border-radius:0 6px 6px 0;font-size:.88rem}
+  .q .passo{border-color:var(--roxo2);background:#faf7fd}
+  .passo a{color:var(--azul2);word-break:break-all}
+  .passo .meta{color:var(--cinza);font-size:.8rem}
+  .erro{color:#c62828}
+  .tag{display:inline-block;font-size:.72rem;padding:1px 8px;border-radius:10px;background:#e3f2fd;color:#0d47a1;margin-left:6px}
+  .tag.q{background:#ede7f6;color:#4527a0}
+  .ev{font-size:.88rem;margin:6px 0}.ev small{color:var(--cinza)}
+  .vazio{color:var(--cinza);font-style:italic}
+  canvas{max-height:260px}
+  .teoria{background:#f6f2fb;border-radius:10px;padding:12px 16px;font-size:.9rem;line-height:1.55}
+  footer{text-align:center;color:var(--cinza);font-size:.82rem;padding:24px}
+  @media(max-width:900px){form .linha,.grade{grid-template-columns:1fr}.kpis{grid-template-columns:repeat(2,1fr)}}
+</style>
+</head>
+<body>
+<header>
+  <div class="topo">
+    <div>
+      <h1>🌐 Agente Navegador de IA</h1>
+      <p class="sub">Python · Flask · Computação Clássica e Quântica · Heroku</p>
+      <div class="contatos">
+        📞 <b>Meus Contatos:</b> <a href="https://www.inforpop.com" target="_blank">www.inforpop.com</a><br>
+        📱 WhatsApp: <a href="https://wa.me/5521999618643" target="_blank">55 21 99961-8643</a><br>
+        ✉️ Email: <a href="mailto:inforpop@hotmail.com">inforpop@hotmail.com</a><br>
+        🔗 LinkedIn: <a href="https://www.linkedin.com/in/pedro-paulo-ribeiro-pcd-1451498/" target="_blank">Pedro Paulo Ribeiro</a>
+        (<a href="https://www.linkedin.com/in/pedro-paulo-ribeiro-pcd-1451498/" target="_blank">https://www.linkedin.com/in/pedro-paulo-ribeiro-pcd-1451498/</a>)
+      </div>
+    </div>
+    <img class="diploma" src="{{ url_for('static', filename='img/diploma.png') }}"
+         alt="Qualidade, Agilidade, Simplicidade e Diploma de Graduação em Ciência de Dados — UNINASSAU">
+  </div>
+</header>
+
+<main>
+  <div class="abas">
+    <button class="aba c ativa" data-aba="classico">🖥️ Computação Clássica</button>
+    <button class="aba q" data-aba="quantico">⚛️ Computação Quântica</button>
+  </div>
+
+  {% for modo in ['classico','quantico'] %}
+  {% set q = modo == 'quantico' %}
+  <section class="painel {{ 'q' if q else '' }} {{ '' if q else 'ativo' }}" id="painel-{{ modo }}">
+    <p class="intro">
+      {% if q %}
+      O agente navega como na aba clássica, mas escolhe o próximo link com o <b>algoritmo de Grover</b> simulado:
+      os links promissores são marcados pelo oráculo, suas amplitudes são amplificadas e a <b>medição</b> decide onde clicar.
+      São O(√N) consultas ao oráculo em vez de O(N).
+      {% else %}
+      O agente recebe um <b>objetivo</b>, abre a página inicial, lê o texto e os links, pontua cada link pela relevância
+      (BM25 simplificado) e segue sempre o mais promissor (<b>busca best-first</b>). No fim, reúne as evidências e redige a resposta
+      {{ 'com Claude (API Anthropic)' if usa_claude else 'de forma extrativa' }}.
+      {% endif %}
+    </p>
+    <form onsubmit="navegar(event,'{{ modo }}')">
+      <div class="linha">
+        <div><label>🎯 Objetivo</label><input type="text" id="obj-{{ modo }}" value="Quanto custa a consultoria em agentes de IA?" required></div>
+        <div><label>🔗 URL inicial (vazio = site de demonstração)</label><input type="text" id="url-{{ modo }}" placeholder="{{ demo_url }}"></div>
+        <div><label>Máx. páginas</label><input type="number" id="max-{{ modo }}" value="6" min="1" max="20"></div>
+        <label class="chk"><input type="checkbox" id="dom-{{ modo }}" checked> Só o mesmo domínio</label>
+        <button class="btn {{ 'q' if q else 'c' }}" id="btn-{{ modo }}">{{ '⚛️ Navegar (Grover)' if q else '▶️ Navegar' }}</button>
+      </div>
+      <div class="exemplos">Exemplos (site demo):
+        <button type="button" onclick="ex('{{ modo }}','Quanto custa a consultoria em agentes de IA?')">preços</button>
+        <button type="button" onclick="ex('{{ modo }}','Qual o WhatsApp de contato?')">contato</button>
+        <button type="button" onclick="ex('{{ modo }}','Como o agente navegador escolhe os links?')">agente navegador</button>
+        <button type="button" onclick="ex('{{ modo }}','Quais artigos existem no blog?')">blog</button>
+      </div>
+    </form>
+
+    <div class="kpis">
+      <div class="kpi"><b id="k1-{{ modo }}">—</b><span>Páginas visitadas</span></div>
+      <div class="kpi"><b id="k2-{{ modo }}">—</b><span>Melhor relevância</span></div>
+      <div class="kpi"><b id="k3-{{ modo }}">—</b><span>{{ 'Consultas ao oráculo (Grover)' if q else 'Links avaliados (oráculo clássico)' }}</span></div>
+      <div class="kpi"><b id="k4-{{ modo }}">—</b><span>Tempo (s)</span></div>
+    </div>
+
+    <div class="grade">
+      <div>
+        <div class="card"><h3>💬 Resposta do agente <span class="tag {{ 'q' if q else '' }}" id="motor-{{ modo }}"></span></h3>
+          <div id="resp-{{ modo }}" class="vazio">Defina um objetivo e clique em Navegar.</div></div>
+        <div class="card"><h3>🧭 Trajetória (perceber → pensar → agir)</h3><div id="traj-{{ modo }}" class="vazio">—</div></div>
+      </div>
+      <div>
+        <div class="card"><h3>📈 Relevância por passo</h3><canvas id="graf-{{ modo }}"></canvas></div>
+        {% if q %}
+        <div class="card"><h3>🎲 Distribuição medida no último passo</h3><canvas id="graf-prob"></canvas></div>
+        {% endif %}
+        <div class="card"><h3>📌 Evidências coletadas</h3><div id="ev-{{ modo }}" class="vazio">—</div></div>
+      </div>
+    </div>
+
+    {% if q %}
+    <div class="card">
+      <h3>🔬 Laboratório de Grover</h3>
+      <div class="grade">
+        <div>
+          <div class="teoria">
+            <b>Como funciona:</b> com n qubits representamos N = 2ⁿ links. Aplicamos Hadamard em todos (superposição uniforme),
+            o <b>oráculo</b> inverte a fase dos links relevantes e o <b>difusor</b> faz a inversão em torno da média.
+            Após ≈ π/4·√(N/M) iterações a probabilidade de medir um link relevante passa de 90%.
+            Se iterar demais, ela volta a cair: o gráfico ao lado mostra essa oscilação.
+          </div>
+          <p><label>Número de links (N)</label><input type="number" id="g-n" value="16" min="2" max="256"></p>
+          <button class="btn q" onclick="lab()">Simular Grover</button>
+          <p id="g-info" class="meta"></p>
+        </div>
+        <div><canvas id="graf-lab"></canvas></div>
+      </div>
+    </div>
+    {% endif %}
+  </section>
+  {% endfor %}
+</main>
+
+<footer>© Pedro Paulo Ribeiro — Inforpop · Qualidade · Agilidade · Simplicidade</footer>
+
+<script>
+const graficos = {};
+document.querySelectorAll('.aba').forEach(b => b.onclick = () => {
+  document.querySelectorAll('.aba').forEach(x => x.classList.remove('ativa'));
+  document.querySelectorAll('.painel').forEach(x => x.classList.remove('ativo'));
+  b.classList.add('ativa');
+  document.getElementById('painel-' + b.dataset.aba).classList.add('ativo');
+  if (b.dataset.aba === 'quantico' && !graficos['graf-lab']) lab();
+});
+function ex(modo, t){ document.getElementById('obj-'+modo).value = t; document.getElementById('url-'+modo).value=''; }
+const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+function desenhar(id, tipo, labels, datasets, opcoes={}){
+  if (graficos[id]) graficos[id].destroy();
+  graficos[id] = new Chart(document.getElementById(id), {type: tipo, data: {labels, datasets},
+    options: Object.assign({responsive:true, plugins:{legend:{display:datasets.length>1}},
+      scales:{y:{beginAtZero:true, max:1}}}, opcoes)});
+}
+
+async function navegar(ev, modo){
+  ev.preventDefault();
+  const btn = document.getElementById('btn-'+modo); btn.disabled = true;
+  const txt = btn.textContent; btn.textContent = '⏳ Navegando...';
+  try{
+    const r = await fetch('/api/'+modo+'/navegar', {method:'POST', headers:{'Content-Type':'application/json'},
+      body: JSON.stringify({objetivo: document.getElementById('obj-'+modo).value,
+        url: document.getElementById('url-'+modo).value, max_paginas: document.getElementById('max-'+modo).value,
+        mesmo_dominio: document.getElementById('dom-'+modo).checked})});
+    const d = await r.json();
+    if (d.erro) throw new Error(d.erro);
+    mostrar(modo, d);
+  }catch(e){ document.getElementById('resp-'+modo).innerHTML = '<span class="erro">'+esc(e.message)+'</span>'; }
+  btn.disabled = false; btn.textContent = txt;
+}
+
+function mostrar(modo, d){
+  const m = d.metricas, q = modo === 'quantico';
+  document.getElementById('k1-'+modo).textContent = m.paginas_visitadas;
+  document.getElementById('k2-'+modo).textContent = m.melhor_relevancia.toFixed(2);
+  document.getElementById('k3-'+modo).textContent = m.consultas_oraculo;
+  document.getElementById('k4-'+modo).textContent = m.tempo_s;
+  document.getElementById('motor-'+modo).textContent = d.motor_resposta === 'claude' ? 'Claude' : 'extrativo';
+  const resp = document.getElementById('resp-'+modo); resp.className = 'resposta'; resp.textContent = d.resposta;
+
+  document.getElementById('traj-'+modo).innerHTML = d.passos.map(p => {
+    const dc = p.decisao; let extra = '';
+    if (q && dc.qubits) extra = ` · ${dc.qubits} qubits · ${dc.iteracoes} iteração(ões) · P(sucesso)=${(dc.prob_sucesso*100).toFixed(1)}% · ${dc.marcados===0?'🎲 nenhum link promissor: superposição uniforme':(dc.medido_marcado?'✅ mediu link promissor':'🎲 mediu outro link')}`;
+    else if (!q) extra = ` · ${dc.candidatos} candidato(s)`;
+    return `<div class="passo"><b>${p.passo}.</b> ${esc(p.titulo)}<br><a href="${p.url.startsWith('http')?esc(p.url):'#'}" target="_blank">${esc(p.url)}</a>
+      <div class="meta">relevância ${p.relevancia.toFixed(2)} · ${p.links_novos} link(s) novo(s)${extra}</div>
+      ${p.erro ? `<div class="erro">⚠️ ${esc(p.erro)}</div>` : ''}</div>`;
+  }).join('') || '<span class="vazio">Nenhuma página visitada.</span>';
+
+  document.getElementById('ev-'+modo).innerHTML = d.evidencias.map((e,i) =>
+    `<div class="ev">[${i+1}] ${esc(e.trecho)}<br><small>${esc(e.titulo)} — ${esc(e.url)}</small></div>`).join('')
+    || '<span class="vazio">Sem evidências.</span>';
+
+  desenhar('graf-'+modo, 'line', d.passos.map(p => 'P'+p.passo),
+    [{label:'Relevância', data:d.passos.map(p=>p.relevancia), borderColor:q?'#7e57c2':'#1565c0',
+      backgroundColor:q?'rgba(126,87,194,.15)':'rgba(21,101,192,.15)', fill:true, tension:.3}]);
+
+  if (q){
+    const ult = [...d.passos].reverse().find(p => p.decisao.probabilidades);
+    if (ult) desenhar('graf-prob', 'bar', ult.decisao.probabilidades.map((_,i)=>'L'+i),
+      [{label:'Probabilidade', data:ult.decisao.probabilidades, backgroundColor:'#7e57c2'}], {scales:{y:{beginAtZero:true}}});
+  }
+}
+
+async function lab(){
+  const n = document.getElementById('g-n').value;
+  const d = await (await fetch('/api/quantico/grover?n='+n)).json();
+  document.getElementById('g-info').innerHTML = `${d.qubits} qubits · N=${d.N} · link alvo L${d.marcados[0]} ·
+    <b>${d.iteracoes_otimas}</b> iterações ótimas (Grover) vs <b>${d.consultas_classicas_media}</b> consultas em média (clássico) ·
+    P(sucesso) no ótimo = ${(d.curva_sucesso[d.iteracoes_otimas]*100).toFixed(1)}%`;
+  desenhar('graf-lab', 'line', d.curva_sucesso.map((_,i)=>i),
+    [{label:'P(medir o link alvo) por iteração', data:d.curva_sucesso, borderColor:'#5b2a86', tension:.35, fill:false}],
+    {plugins:{legend:{display:true}}, scales:{y:{beginAtZero:true,max:1}, x:{title:{display:true,text:'iterações de Grover'}}}});
+}
+</script>
+</body>
+</html>
